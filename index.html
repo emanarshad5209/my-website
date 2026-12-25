@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnify - Online Tutorials</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b14;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+:root {
+    --primary: #8b5cf6;
+    --secondary: #06b6d4;
+    --card: #111827;
+    --muted: #9ca3af;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,11,20,0.9);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: #ddd;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: var(--secondary);
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(120deg,var(--primary),var(--secondary));
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #8b5cf655;
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 8% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+    radial-gradient(circle at 80% 30%,#542a9c35,transparent 35%),
+    radial-gradient(circle at 10% 80%,#087e9a20,transparent 35%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,70px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    background: linear-gradient(120deg,#a78bfa,#22d3ee);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 150px;
+    background: linear-gradient(135deg,#8b5cf633,#06b6d433);
+    border: 2px solid #ffffff20;
+    box-shadow: 0 0 80px #8b5cf622;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-20px);}
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card);
+    padding: 35px 25px;
+    border-radius: 18px;
+    border: 1px solid #ffffff12;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px #8b5cf622;
+}
+
+.card .icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.stats {
+    background: #111827;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--secondary);
+    font-size: 38px;
+}
+
+.stat p {
+    color: var(--muted);
+}
+
+.why-us {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.feature {
+    padding: 25px;
+    background: #111827;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.feature:hover {
+    background: #1c2540;
+    transform: scale(1.04);
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.apply {
+    background:
+    radial-gradient(circle at top right,#542a9c30,transparent 40%),
+    #0b1020;
+}
+
+.form-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid #ffffff15;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px #0005;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.form-container .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1/-1;
+}
+
+.form-group label {
+    font-size: 14px;
+    color: #ddd;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: #080b14;
+    border: 1px solid #374151;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px #8b5cf633;
+}
+
+.form-group select option {
+    background: #111827;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-container button {
+    width: 100%;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+#successMessage {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    color: #4ade80;
+    background: #14532d30;
+    border-radius: 10px;
+}
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+    background: #05070d;
+    color: var(--muted);
+    border-top: 1px solid #ffffff10;
+}
+
+footer span {
+    color: var(--primary);
+}
+
+/* Scroll reveal animations */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 300px;
+        height: 300px;
+        font-size: 110px;
+    }
+}
+
+@media(max-width:650px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav ul {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    nav .btn {
+        display: none;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .form-container {
+        padding: 25px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Learn<span>ify.</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#subjects">Subjects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#apply">Apply</a></li>
+    </ul>
+
+    <a href="#apply" class="btn">Join Now</a>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero" id="home">
+
+    <div class="hero-content reveal">
+        <h1>Learn Today,<br>Build Your <span>Tomorrow.</span></h1>
+
+        <p>
+            Welcome to Learnify! Explore quality online tutorials
+            in English, Science and Mathematics. Improve your skills,
+            learn at your own pace and achieve your academic goals.
+        </p>
+
+        <a href="#subjects" class="btn">Explore Tutorials</a>
+        <a href="#apply" class="btn" style="margin-left:10px;background:#1f2937;">Apply Now</a>
+    </div>
+
+    <div class="hero-image">
+        📚
+    </div>
+
+</header>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+
+    <div class="section-title reveal">
+        <h2>Explore Our Subjects</h2>
+        <p>Choose your subject and start learning something new.</p>
+    </div>
+
+    <div class="subjects">
+
+        <div class="card reveal">
+            <div class="icon">📖</div>
+            <h3>English Tutorials</h3>
+            <p>Improve your grammar, vocabulary, speaking, writing and communication skills.</p>
+            <a href="#apply">Learn More →</a>
+        </div>
+
+        <div class="card reveal">
+            <div class="icon">🔬</div>
+            <h3>Science Tutorials</h3>
+            <p>Understand physics, chemistry and biology through easy explanations and practical concepts.</p>
+            <a href="#apply">Learn More →</a>
+        </div>
+
+        <div class="card reveal">
+            <div class="icon">📐</div>
+            <h3>Mathematics Tutorials</h3>
+            <p>Master algebra, geometry, equations and problem-solving with step-by-step lessons.</p>
+            <a href="#apply">Learn More →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+
+    <div class="stat reveal">
+        <h2>500+</h2>
+        <p>Students</p>
+    </div>
+
+    <div class="stat reveal">
+        <h2>50+</h2>
+        <p>Video Lessons</p>
+    </div>
+
+    <div class="stat reveal">
+        <h2>3</h2>
+        <p>Core Subjects</p>
+    </div>
+
+    <div class="stat reveal">
+        <h2>24/7</h2>
+        <p>Learning Access</p>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title reveal">
+        <h2>Why Choose Learnify?</h2>
+        <p>Everything you need to make learning simple and effective.</p>
+    </div>
+
+    <div class="why-us">
+
+        <div class="feature reveal">
+            <h3>🎯 Easy Learning</h3>
+            <p>Simple explanations designed to make difficult topics easier to understand.</p>
+        </div>
+
+        <div class="feature reveal">
+            <h3>⏰ Flexible Schedule</h3>
+            <p>Learn whenever you want and progress at your own comfortable pace.</p>
+        </div>
+
+        <div class="feature reveal">
+            <h3>👨‍🏫 Expert Guidance</h3>
+            <p>Study important concepts with structured lessons and helpful guidance.</p>
+        </div>
+
+        <div class="feature reveal">
+            <h3>🚀 Improve Skills</h3>
+            <p>Build confidence, improve your knowledge and achieve better results.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- APPLICATION FORM -->
+<section class="apply" id="apply">
+
+    <div class="form-container reveal">
+
+        <h2>Apply for Admission</h2>
+
+        <p class="subtitle">
+            Fill out the application form to join our online tutorials.
+        </p>
+
+        <form id="applicationForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <input type="number" id="age" placeholder="Enter your age" min="5" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Select Subject *</label>
+                    <select id="subject" required>
+                        <option value="">Choose a subject</option>
+                        <option>English</option>
+                        <option>Science</option>
+                        <option>Mathematics</option>
+                        <option>All Subjects</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="level">Education Level *</label>
+                    <select id="level" required>
+                        <option value="">Select your level</option>
+                        <option>Primary School</option>
+                        <option>Middle School</option>
+                        <option>Matric</option>
+                        <option>Intermediate</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="message">Why do you want to join?</label>
+                    <textarea id="message" placeholder="Write something about your learning goals..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">Submit Application →</button>
+
+            <div id="successMessage">
+                🎉 Your application has been submitted successfully!
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 <span>Learnify.</span> All Rights Reserved.</p>
+    <p style="margin-top:8px;">Learn Better. Grow Faster. Achieve More.</p>
+</footer>
+
+<script>
+
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+// Application form
+document.getElementById('applicationForm').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if(name === "" || email === "") {
+        alert("Please fill in all required fields.");
+        return;
+    }
+
+    const successMessage = document.getElementById('successMessage');
+
+    successMessage.style.display = 'block';
+
+    this.reset();
+
+    successMessage.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+});
+
+// Smooth navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+    anchor.addEventListener('click', function(e) {
+
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if(target) {
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
